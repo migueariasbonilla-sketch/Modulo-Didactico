@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLC - Módulo Didáctico</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff;
+            color: #222;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header img {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            margin: 10px 0 5px;
+            font-size: 2em;
+        }
+
+        header p.slogan {
+            font-size: 1.2em;
+            font-style: italic;
+            color: #87cefa;
+        }
+
+        .description {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.15);
+            font-size: 1.1em;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            max-width: 1100px;
+            margin: 40px auto;
+            gap: 20px;
+        }
+
+        .left-panel {
+            flex: 1;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e6f2ff;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .right-panel img {
+            max-width: 80%;
+            border-radius: 12px;
+        }
+
+        .dropdown {
+            margin: 15px 0;
+        }
+
+        .dropdown button {
+            background-color: #0077cc;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown button:hover {
+            background-color: #005fa3;
+        }
+
+        .dropdown-content {
+            display: none;
+            padding: 15px;
+            background-color: #e6f2ff;
+            border-left: 5px solid #0077cc;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #003366;
+            color: white;
+        }
+    </style>
+    <script>
+        function toggleDropdown(index) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach((dropdown, i) => {
+                if (i === index) {
+                    dropdown.classList.toggle('active');
+                } else {
+                    dropdown.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <img src="modulo.jpg" alt="Logo PLC">
+        <h1>PLC - Módulo Didáctico</h1>
+        <p class="slogan">"Código que inspira, futuro que crea"</p>
+    </header>
+
+    <div class="description">
+        Somos una empresa dedicada al desarrollo de sistemas automatizados utilizando tecnología PLC. 
+        Nuestro objetivo es transformar los procesos productivos mediante soluciones eficientes, 
+        seguras y con alto valor tecnológico.
+    </div>
+
+    <div class="main-container">
+        <!-- Panel izquierdo (Visión, Misión y Valores) -->
+        <div class="left-panel">
+            <div class="dropdown">
+                <button onclick="toggleDropdown(0)">🔍 Visión</button>
+                <div class="dropdown-content">
+                    <p>Ser líder regional en el desarrollo de sistemas automatizados con PLC, destacándose por su licencia de innovación.</p>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button onclick="toggleDropdown(1)">🎯 Misión</button>
+                <div class="dropdown-content">
+                    <p>Ofrecer soluciones innovadoras en automatización, garantizando eficiencia, calidad y seguridad en los procesos productivos.</p>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button onclick="toggleDropdown(2)">💡 Valores</button>
+                <div class="dropdown-content">
+                    <p><strong>Innovación</strong>, <strong>Compromiso</strong>, <strong>Calidad</strong> y <strong>Trabajo en equipo</strong> son los pilares que guían cada proyecto que emprendemos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel derecho (Logo o imagen) -->
+        <div class="right-panel">
+            <img src="modulo.jpg" alt="Logo PLC Grande">
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 PLC Automatización - Todos los derechos reservados.
+    </footer>
+</body>
+</html>
